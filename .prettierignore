@@ -5,9 +5,3 @@ test-results/
 playwright-report/
 package-lock.json
 public/
-
-# Left over from Jekyll, to be deleted
-_config.yml
-_includes/
-_layouts/
-index.html
