@@ -51,4 +51,4 @@ JavaScript loads only on pages that use the component. For React or Svelte piece
 
 `npm test` needs a browser the first time: `npx playwright install chromium`.
 
-GitHub Actions runs these and a link check on every pull request, and publishes `master` only if they pass. Links to other sites are checked weekly, and the results are on that run's summary page.
+GitHub Actions runs these and a link check on every pull request, and publishes `master` only if they pass. Pull requests also fail if a package has a known critical vulnerability. Links to other sites are checked weekly, and the results are on that run's summary page.

@@ -4,6 +4,9 @@ updates:
     directory: /
     schedule:
       interval: monthly
+    # Bad releases are usually caught within days, so wait before taking new ones
+    cooldown:
+      default-days: 7
     groups:
       packages:
         patterns: ['*']
@@ -15,6 +18,9 @@ updates:
     directory: /
     schedule:
       interval: monthly
+    # Bad releases are usually caught within days, so wait before taking new ones
+    cooldown:
+      default-days: 7
     groups:
       actions:
         patterns: ['*']

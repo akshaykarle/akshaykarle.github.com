@@ -21,8 +21,10 @@ jobs:
     name: Types, linting and formatting
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v7
-      - uses: actions/setup-node@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version-file: .nvmrc
           cache: npm
@@ -38,22 +40,55 @@ jobs:
       - name: Formatting
         if: ${{ !cancelled() }}
         run: npm run check:format
+      # Only on pull requests, so a new advisory can't stop a post being published
+      - name: Known critical vulnerabilities
+        if: ${{ !cancelled() && github.event_name == 'pull_request' }}
+        run: npm audit --audit-level=critical
 
   test:
-    name: Build, links, browser and accessibility
+    name: Build, browser and accessibility
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v7
-      - uses: actions/setup-node@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version-file: .nvmrc
           cache: npm
       - run: npm ci
-      - run: npx playwright install --with-deps chromium
+      - run: npx --no playwright install --with-deps chromium
       - name: Build, browser and accessibility tests
         run: npm test
+      - name: Keep the test report if something failed
+        if: ${{ failure() }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: playwright-report
+          path: playwright-report
+          if-no-files-found: ignore
+          retention-days: 7
+      - name: Save the site for publishing
+        if: github.ref == 'refs/heads/master'
+        uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+        with:
+          path: dist
+
+  # Lychee is downloaded without a checksum, so it runs on its own machine. It can't
+  # change the site that gets published, which comes from the test job.
+  links:
+    name: Links within the blog
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+      - run: npm ci
+      - run: npm run build
       - name: Links within the blog
-        if: ${{ !cancelled() }}
         uses: lycheeverse/lychee-action@e7477775783ea5526144ba13e8db5eec57747ce8 # v2.9.0
         with:
           args: >-
@@ -63,24 +98,11 @@ jobs:
             --remap "https://akshaykarle.github.io file://${{ github.workspace }}/dist"
             dist
           fail: true
-      - name: Keep the test report if something failed
-        if: ${{ failure() }}
-        uses: actions/upload-artifact@v7
-        with:
-          name: playwright-report
-          path: playwright-report
-          if-no-files-found: ignore
-          retention-days: 7
-      - name: Save the site for publishing
-        if: github.ref == 'refs/heads/master'
-        uses: actions/upload-pages-artifact@v5
-        with:
-          path: dist
 
   publish:
     name: Publish to GitHub Pages
     if: github.ref == 'refs/heads/master'
-    needs: [lint, test]
+    needs: [lint, test, links]
     runs-on: ubuntu-latest
     permissions:
       pages: write
@@ -90,4 +112,4 @@ jobs:
       url: ${{ steps.deploy.outputs.page_url }}
     steps:
       - id: deploy
-        uses: actions/deploy-pages@v5
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
