@@ -1,7 +1,7 @@
 ---
-layout: page
+layout: ../layouts/Page.astro
 title: About
-permalink: /about/
+description: "I'm a technologist and engineering leader at Sahaj Software in London. I work on AI you can trust."
 ---
 
 I'm a technologist and engineering leader at [Sahaj Software](https://sahaj.ai) in London. I work on AI you can trust, with engineering teams and with the rest of the business.

@@ -1,14 +1,14 @@
 ---
-layout: post
-title:  "Summary of Container Camp San Francisco 2016"
-date:   2016-04-20 10:00:00
-categories: blog
+title: 'Summary of Container Camp San Francisco 2016'
+description: 'Highlights from Container Camp San Francisco 2016, covering container orchestration, tooling updates and container security.'
+date: 2016-04-20 10:00:00
+category: blog
 tags: [container, docker, rkt, orchestration, conferences, tech]
 ---
 
 On my last day in San Francisco, I had the opportunity to attend [Container Camp](https://container.camp/). It was quite pleasing to be at a conference which was completely focussed on the container ecosystem. I felt the conference was divided into different themes - the morning starting with Container orchestration focussed talks & updates from different tools and OCI, afternoon focussed on container security and evening seemed to be some random stuff. Here are some of the highlights and some points I found interesting from the conference.
 
-### Container orchestration
+## Container orchestration
 
 [Alex Williams](https://twitter.com/alexwilliams) from [The New Stack](https://twitter.com/thenewstack) gave a very good insight into the survey results about Container Orchestration. One thing that surprised me was that Kubernetes seemed to be the most popular tool used for container orchestration, followed by things I expected to see such as bash scripts, configuration management tools such as ansible, chef, etc. Also configuration management seemed to be lower in priority when looking for container orchestration tools or Containers as a Service. I couldn't find the presentation deck, but the New Stack folks should be publishing the full report soon is what Alex said.
 
@@ -16,7 +16,7 @@ On my last day in San Francisco, I had the opportunity to attend [Container Camp
 
 ![things you need in place for docker in production](/assets/2016-04-20-container-camp-sf-2016/docker-in-prod.jpg)
 
-### Tooling Updates about Docker, OCI and Kubernetes
+## Tooling Updates about Docker, OCI and Kubernetes
 
 [Mano Marks](https://twitter.com/ManoMarks) from Docker spoke about the new things in Docker engine 1.13 such as native support for OSX and Windows available in [beta](https://beta.docker.com/). So the deal is that there are still virtual machines running in the background for both OSX and Windows. It is just that now you don't need to install Virtualbox, Docker uses the native xhyve for OSX and Hyper-V for Windows. It is also expected to improve the performance of Docker on OSX and Windows. It also support OCI specification as it now runs on containerd and runc. Also supports other architectures such as arm, i686, etc.
 
@@ -28,13 +28,13 @@ On my last day in San Francisco, I had the opportunity to attend [Container Camp
 
 ![Intro to Kubernetes](/assets/2016-04-20-container-camp-sf-2016/intro-to-kubernetes.jpg)
 
-### Container Security
+## Container Security
 
 [Thomas Cameron](https://twitter.com/thomasdcameron) from RedHat gave an introduction to container security covering the different aspects of security including [cgroups](https://www.kernel.org/doc/Documentation/cgroup-v1/cgroups.txt), the different [namespaces](https://lwn.net/Articles/531114/), linux [capabilities](http://man7.org/linux/man-pages/man7/capabilities.7.html) and [SELinux](http://selinuxproject.org/).
 
 Cythia Thomas from [@midokura](https://twitter.com/midokura) spoke about container network security and [kuryr](https://github.com/openstack/kuryr) a Docker network plugin for Openstack.
 
-### Other random topics
+## Other random topics
 
 I could just attend one talk by [Jessie Frazelle](https://twitter.com/frazelledazzell) from Mesosphere who spoke about Containers vs. Sandboxes. The talk was daringly presented without any slides and just as a demo, where she used [binctr](https://github.com/jfrazelle/binctr) to create some statically linked binaries embedded in containers which you can run completely unprivileged. She used libcontainer running with unprivileged access utilizing the user namespaces to run the binaries. The learnings from this talk were pretty great and I especially liked a quote she made - ["cgroups are what processes use and namespaces are what processes see"](https://twitter.com/akshay_karle/status/721103156155785216) clearly explaining the difference between cgroups and namespaces.
 

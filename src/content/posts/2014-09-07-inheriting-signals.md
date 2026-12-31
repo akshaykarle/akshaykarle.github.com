@@ -1,8 +1,8 @@
 ---
-layout: post
-title:  "Inheriting Signals in *nix"
-date:   2014-09-07 19:30:00
-categories: [linux]
+title: 'Inheriting Signals in *nix'
+description: "A child process inherits its parent's signal handlers when you fork it, but not when you exec. Two short Ruby examples show the difference."
+date: 2014-09-07 19:30:00
+category: linux
 tags: [linux, signals]
 ---
 
@@ -20,7 +20,7 @@ Another thing about signals is that the when you create a child process using
 [fork](http://www.ruby-doc.org/core-2.1.2/Process.html#method-c-fork), it inherits the signals from its parent.
 Let's take an example:
 
-{% highlight ruby %}
+```ruby
 Signal.trap('TERM') do
   puts "Will exit in 1 sec"
   sleep 1
@@ -39,13 +39,13 @@ end
 Process.kill('TERM', p)
 => "Will exit in 1 sec"
 => "Exiting.."
-{% endhighlight %}
+```
 
 So as you can see here, I defined a trap for signal `SIGTERM` in the parent process and forked a child. When I sent a
 signal `SIGTERM` to the child, it ran the same signal handler defined on its parent. You will see this behaviour only
 when you fork the child and don't [exec](http://www.ruby-doc.org/core-2.1.2/Process.html#method-c-exec) in the child.
 
-{% highlight ruby %}
+```ruby
 Signal.trap('TERM') do
   puts "Will exit in 1 sec"
   sleep 1
@@ -61,4 +61,4 @@ end
 
 Process.kill('TERM', p)
 => 1
-{% endhighlight %}
+```

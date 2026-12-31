@@ -1,8 +1,8 @@
 ---
-layout: post
-title:  "Gotchas with Rails caching and Nginx"
-date:   2014-09-17 22:00:00
-categories: blog
+title: 'Gotchas with Rails caching and Nginx'
+description: 'Nginx weakens the ETags that Rails sends when it gzips a response, so the Rails cache can miss every time. A small middleware fixes it.'
+date: 2014-09-17 22:00:00
+category: blog
 tags: [rails, caching, nginx, etags]
 ---
 
@@ -30,7 +30,7 @@ The client looks at the Weak ETag sent by Nginx and sends it back to rails in th
 
 The fix for was simply to ignore the starting "W/" for the Weak ETags before processing the request.
 
-{% highlight ruby %}
+```ruby
 class WeakEtagMiddleware
   def initialize(app)
     @app = app
@@ -47,6 +47,6 @@ class WeakEtagMiddleware
     [status, headers, body]
   end
 end
-{% endhighlight %}
+```
 
 Adding a middleware which does this seems to work. Now when rails receives the ETag, it doesn't receive a Weak ETag and the ETags match perfectly and the caching works as expected.

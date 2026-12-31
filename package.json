@@ -1,0 +1,41 @@
+{
+  "name": "akshaykarle.github.io",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "build:drafts": "SHOW_DRAFTS=true astro build --outDir dist-drafts",
+    "preview": "astro preview",
+    "format": "prettier --write .",
+    "check:types": "astro check",
+    "check:code": "eslint .",
+    "check:styles": "stylelint \"src/**/*.{css,astro}\"",
+    "check:format": "prettier --check .",
+    "check": "npm run check:types && npm run check:code && npm run check:styles && npm run check:format",
+    "test": "npm run build && npm run build:drafts && playwright test"
+  },
+  "dependencies": {
+    "@astrojs/mdx": "8.2.1",
+    "@astrojs/rss": "4.0.20",
+    "astro": "7.5.5"
+  },
+  "devDependencies": {
+    "@astrojs/check": "0.9.12",
+    "@axe-core/playwright": "4.14.1",
+    "@playwright/test": "1.66.1",
+    "@types/node": "24.19.5",
+    "@typescript-eslint/parser": "8.79.0",
+    "eslint": "10.17.0",
+    "eslint-plugin-astro": "3.2.3",
+    "eslint-plugin-jsx-a11y-x": "0.2.1",
+    "postcss-html": "2.0.1",
+    "prettier": "3.10.3",
+    "prettier-plugin-astro": "1.1.2",
+    "stylelint": "18.3.0",
+    "stylelint-config-html": "2.0.0",
+    "stylelint-config-standard": "41.1.0",
+    "typescript": "6.0.3",
+    "typescript-eslint": "8.79.0"
+  }
+}

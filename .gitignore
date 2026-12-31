@@ -1,6 +1,9 @@
 .idea/
-Gemfile.lock
-.bundle/
-**.DS_Store
-
-_site/
+.DS_Store
+node_modules/
+.astro/
+dist/
+dist-drafts/
+test-results/
+playwright-report/
+.lycheecache

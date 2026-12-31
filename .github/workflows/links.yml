@@ -1,0 +1,21 @@
+name: Weekly check of links to other sites
+
+on:
+  schedule:
+    - cron: '0 7 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  links:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      # Never fails or blocks publishing. The results are on the run's summary page.
+      - uses: lycheeverse/lychee-action@e7477775783ea5526144ba13e8db5eec57747ce8 # v2.9.0
+        with:
+          args: --no-progress --scheme https --scheme http "src/**/*.md" "src/**/*.mdx" "src/**/*.astro"
+          fail: false
+          jobSummary: true
