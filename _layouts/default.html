@@ -1,21 +1,21 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 
   {% include head.html %}
 
-    <body>
+  <body>
+
+    <a class="skip-link" href="#main">Skip to content</a>
 
     {% include header.html %}
 
-    <div class="page-content">
-      <div class="wrap">
-      {{ content }}
-      </div>
-    </div>
+    <main class="page-content" id="main">
+    {{ content }}
+    </main>
 
     {% include footer.html %}
 
     {% include google_analytics.html %}
 
-    </body>
+  </body>
 </html>
