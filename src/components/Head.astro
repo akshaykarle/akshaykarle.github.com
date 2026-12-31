@@ -20,6 +20,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
   <title>{heading}</title>
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="description" content={description} />
+  <meta name="google-site-verification" content={site.googleVerification} />
   <link rel="canonical" href={canonical} />
   <link rel="alternate" type="application/rss+xml" title={site.title} href="/feed.xml" />
 
@@ -55,4 +56,10 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     crossorigin
   />
   <link rel="preload" href="/fonts/source-serif.woff2" as="font" type="font/woff2" crossorigin />
+  <script
+    is:inline
+    data-goatcounter={site.goatcounter}
+    async
+    src="https://gc.zgo.at/count.js"
+  ></script>
 </head>

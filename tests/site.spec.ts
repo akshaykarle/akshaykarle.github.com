@@ -27,6 +27,13 @@ const existingAddresses = [
   '/assets/2016-04-20-container-camp-sf-2016/intro-to-kubernetes.jpg',
 ];
 
+// Keep the tests off the real visitor counter, and working when it is down
+test.beforeEach(async ({ page }) => {
+  await page.route('https://gc.zgo.at/**', (route) =>
+    route.fulfill({ contentType: 'text/javascript', body: '' }),
+  );
+});
+
 for (const address of existingAddresses) {
   test(`${address} still exists`, async ({ request }) => {
     expect((await request.get(address)).status()).toBe(200);
@@ -88,6 +95,20 @@ for (const colorScheme of ['light', 'dark'] as const) {
     }
   });
 }
+
+test('visits are counted and Google can verify the site', async ({ page }) => {
+  const counter = page.waitForRequest('https://gc.zgo.at/count.js');
+  await page.goto('/');
+  await counter;
+  await expect(page.locator('script[data-goatcounter]')).toHaveAttribute(
+    'data-goatcounter',
+    'https://akshaykarle.goatcounter.com/count',
+  );
+  await expect(page.locator('meta[name="google-site-verification"]')).toHaveAttribute(
+    'content',
+    /.+/,
+  );
+});
 
 test('the theme switch works and is remembered', async ({ page }) => {
   await page.emulateMedia({ colorScheme: 'light' });
