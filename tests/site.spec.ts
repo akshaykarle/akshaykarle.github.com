@@ -56,11 +56,21 @@ for (const address of pages) {
     const image = new URL((await content('meta[property="og:image"]'))!);
     expect((await request.get(image.pathname)).status()).toBe(200);
 
-    const overflow = await page.evaluate(
-      () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
-    );
-    expect(overflow, 'page is wider than the screen').toBe(0);
     expect(errors).toEqual([]);
+  });
+}
+
+for (const address of [...pages, example]) {
+  test(`${address} fits every screen width`, async ({ page }) => {
+    await page.goto(address);
+    // From the smallest phones to large monitors
+    for (const width of [320, 360, 430, 600, 768, 1024, 1440, 1920]) {
+      await page.setViewportSize({ width, height: 800 });
+      const overflow = await page.evaluate(
+        () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+      );
+      expect(overflow, `wider than a ${width}px screen`).toBeLessThanOrEqual(0);
+    }
   });
 }
 

@@ -57,7 +57,7 @@ jobs:
           node-version-file: .nvmrc
           cache: npm
       - run: npm ci
-      - run: npx --no playwright install --with-deps chromium
+      - run: npx --no playwright install --with-deps chromium firefox webkit
       - name: Build, browser and accessibility tests
         run: npm test
       - name: Keep the test report if something failed

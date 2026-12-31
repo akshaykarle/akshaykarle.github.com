@@ -9,8 +9,12 @@ export default defineConfig({
   reporter: ci ? [['github'], ['html', { open: 'never' }]] : 'list',
   use: { baseURL: 'http://localhost:4321', trace: 'on-first-retry' },
   projects: [
-    { name: 'desktop', use: devices['Desktop Chrome'] },
-    { name: 'phone', use: devices['Pixel 7'] },
+    { name: 'chrome', use: devices['Desktop Chrome'] },
+    { name: 'firefox', use: devices['Desktop Firefox'] },
+    { name: 'safari', use: devices['Desktop Safari'] },
+    { name: 'android phone', use: devices['Pixel 7'] },
+    { name: 'iphone', use: devices['iPhone 15'] },
+    { name: 'ipad', use: devices['iPad (gen 7)'] },
   ],
   webServer: [
     // The site exactly as it will be published
