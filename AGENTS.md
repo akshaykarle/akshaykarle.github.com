@@ -21,18 +21,18 @@ Run `npm run check` and `npm test` before opening a pull request.
 
 ## Where things are
 
-| Path                        | What it holds                                                                    |
-| --------------------------- | -------------------------------------------------------------------------------- |
-| `src/site.ts`               | Blog title, tagline, social names and the default preview image                  |
-| `src/content/posts/`        | Posts, as `.md`, or `.mdx` when they contain an interactive piece                |
-| `src/content.config.ts`     | The details every post must have. The build fails if they are missing or unknown |
-| `src/lib/posts.ts`          | Post order, drafts, addresses, reading time and the text used in the feed        |
-| `src/layouts/Base.astro`    | The shell around every page. `Page.astro` is for Markdown pages such as About    |
-| `src/components/Head.astro` | Titles, descriptions, link previews and the script that sets the theme           |
-| `src/pages/`                | The home page, About, posts (`[...path].astro`), `/feed.xml` and `/sitemap.xml`  |
-| `src/styles/main.css`       | All shared styles, with colours and fonts as variables at the top                |
-| `public/`                   | Files served as they are: older post images, fonts, `robots.txt`                 |
-| `tests/site.spec.ts`        | Browser and accessibility tests                                                  |
+| Path                        | What it holds                                                                     |
+| --------------------------- | --------------------------------------------------------------------------------- |
+| `src/site.ts`               | Blog title, tagline, social names, default preview image and analytics settings   |
+| `src/content/posts/`        | Posts, as `.md`, or `.mdx` when they contain an interactive piece                 |
+| `src/content.config.ts`     | The details every post must have. The build fails if they are missing or unknown  |
+| `src/lib/posts.ts`          | Post order, drafts, addresses, reading time and the text used in the feed         |
+| `src/layouts/Base.astro`    | The shell around every page. `Page.astro` is for Markdown pages such as About     |
+| `src/components/Head.astro` | Titles, descriptions, link previews, analytics and the script that sets the theme |
+| `src/pages/`                | The home page, About, posts (`[...path].astro`), `/feed.xml` and `/sitemap.xml`   |
+| `src/styles/main.css`       | All shared styles, with colours and fonts as variables at the top                 |
+| `public/`                   | Files served as they are: older post images, fonts, `robots.txt`                  |
+| `tests/site.spec.ts`        | Browser and accessibility tests                                                   |
 
 ## Rules to keep
 
@@ -41,13 +41,14 @@ Run `npm run check` and `npm test` before opening a pull request.
 - Never change the address of a published page. A post's address is `/<category>/<yyyy>/<mm>/<dd>/<name>/`, from its `category`, `date` and file name.
 - Feed entries use the address as their identifier, so changing one also shows the post as new to subscribers.
 - `existingAddresses` in `tests/site.spec.ts` lists addresses that must keep working. Add to it, and don't remove entries to make a test pass.
-- Keep `public/googleec38992cef8082df.html`. Google may use it to verify the site.
+- Keep `public/googleec38992cef8082df.html`, and `googleVerification` in `src/site.ts`. Google Search Console uses them to confirm who owns the site.
 - When you add a page, also add it to `src/pages/sitemap.xml.ts`, and to `src/components/Header.astro` if it belongs in the menu. The tests read the sitemap to find pages.
 
 **Privacy**
 
 - Don't put an email address or `mailto:` link anywhere on the site or in this repository's files.
-- Don't add tracking, or scripts from other sites, unless Akshay asks for it.
+- GoatCounter, loaded in `Head.astro`, is the only tracking and the only script from another site. Don't add others unless Akshay asks.
+- The tests replace the GoatCounter script with an empty one, so they never count as visits. Keep that in new test files.
 
 **Writing**
 
@@ -67,7 +68,7 @@ Run `npm run check` and `npm test` before opening a pull request.
 
 - Start with an Astro component and a little JavaScript. `ExampleCounter.astro` and the draft `2027-01-01-interactive-example.mdx` show how. The tests use both, so keep them.
 - Add React or Svelte only when a post needs it.
-- Pages without an interactive piece should load no JavaScript beyond the theme code.
+- Pages without an interactive piece should load no JavaScript beyond the theme code and GoatCounter.
 - Interactive posts appear in the feed as their description and a link, because feed readers can't run them.
 
 ## Checks and publishing
@@ -89,4 +90,4 @@ Run `npm run check` and `npm test` before opening a pull request.
 
 - The site stays on GitHub Pages at the `github.io` address. A custom domain was considered and put off.
 - Astro replaced Jekyll at the end of 2026, mainly to allow interactive posts.
-- GoatCounter is the chosen visitor analytics, along with Google Search Console. They may not be in the code yet. They belong in `Head.astro`.
+- GoatCounter counts visits, because it is free for a personal blog and uses no cookies. It replaced Google Analytics.
