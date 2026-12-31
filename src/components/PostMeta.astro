@@ -1,0 +1,19 @@
+---
+import { readingMinutes, type Post } from '../lib/posts';
+
+interface Props {
+  post: Post;
+}
+
+const { post } = Astro.props;
+const date = post.data.date.toLocaleDateString('en-GB', {
+  day: 'numeric',
+  month: 'long',
+  year: 'numeric',
+  timeZone: 'UTC',
+});
+---
+
+<p class="meta">
+  <time datetime={post.data.date.toISOString()}>{date}</time>, {readingMinutes(post)} min read
+</p>

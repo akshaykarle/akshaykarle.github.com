@@ -1,0 +1,7 @@
+dist/
+dist-drafts/
+.astro/
+test-results/
+playwright-report/
+package-lock.json
+public/

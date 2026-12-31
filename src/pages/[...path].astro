@@ -1,0 +1,55 @@
+---
+import type { GetStaticPaths } from 'astro';
+import { render } from 'astro:content';
+import PostMeta from '../components/PostMeta.astro';
+import Base from '../layouts/Base.astro';
+import { getPosts, postPath, postUrl, type Post } from '../lib/posts';
+
+export const getStaticPaths = (async () => {
+  const posts = await getPosts();
+  return posts.map((post, i) => ({
+    params: { path: postPath(post) },
+    props: { post, newer: posts[i - 1], older: posts[i + 1] },
+  }));
+}) satisfies GetStaticPaths;
+
+interface Props {
+  post: Post;
+  newer?: Post;
+  older?: Post;
+}
+
+const { post, newer, older } = Astro.props;
+const { title, description, date, image, imageAlt } = post.data;
+const { Content } = await render(post);
+---
+
+<Base {title} {description} image={image?.src} {imageAlt} published={date}>
+  <article class="wrap">
+    <header class="post-header">
+      <h1>{title}</h1>
+      <PostMeta post={post} />
+    </header>
+
+    <div class="post-content">
+      <Content />
+    </div>
+
+    {(older || newer) && (
+      <footer class="post-footer">
+        <nav class="post-nav" aria-label="More posts">
+          {older && (
+            <p>
+              <span>Older post</span> <a href={postUrl(older)}>{older.data.title}</a>
+            </p>
+          )}
+          {newer && (
+            <p>
+              <span>Newer post</span> <a href={postUrl(newer)}>{newer.data.title}</a>
+            </p>
+          )}
+        </nav>
+      </footer>
+    )}
+  </article>
+</Base>

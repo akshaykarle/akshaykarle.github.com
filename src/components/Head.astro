@@ -1,0 +1,58 @@
+---
+import { site } from '../site';
+
+export interface Props {
+  title?: string;
+  description?: string;
+  image?: string;
+  imageAlt?: string;
+  published?: Date;
+}
+
+const { title, description = site.description, published } = Astro.props;
+const { image = site.image, imageAlt = site.imageAlt } = Astro.props;
+const heading = title ?? site.title;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+---
+
+<head>
+  <meta charset="utf-8" />
+  <title>{heading}</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content={description} />
+  <link rel="canonical" href={canonical} />
+  <link rel="alternate" type="application/rss+xml" title={site.title} href="/feed.xml" />
+
+  <meta property="og:type" content={published ? 'article' : 'website'} />
+  <meta property="og:site_name" content={site.title} />
+  <meta property="og:title" content={heading} />
+  <meta property="og:description" content={description} />
+  <meta property="og:url" content={canonical} />
+  <meta property="og:image" content={new URL(image, Astro.site)} />
+  <meta property="og:image:alt" content={imageAlt} />
+  {published && <meta property="article:published_time" content={published.toISOString()} />}
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:creator" content={`@${site.twitter}`} />
+
+  {/* Set the theme before the page paints: the reader's saved choice, else their system setting */}
+  <script is:inline>
+    (function () {
+      let saved;
+      try {
+        saved = localStorage.getItem('theme');
+      } catch {
+        /* Storage is blocked, so use the system setting */
+      }
+      const dark = saved ? saved === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+      document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+    })();
+  </script>
+  <link
+    rel="preload"
+    href="/fonts/bricolage-grotesque.woff2"
+    as="font"
+    type="font/woff2"
+    crossorigin
+  />
+  <link rel="preload" href="/fonts/source-serif.woff2" as="font" type="font/woff2" crossorigin />
+</head>

@@ -1,0 +1,41 @@
+---
+// A small example of an interactive piece. Copy it to start your own.
+interface Props {
+  start?: number;
+}
+
+const { start = 0 } = Astro.props;
+---
+
+<p class="example-counter">
+  <button type="button">Count up</button>
+  <output>{start}</output>
+</p>
+
+<script>
+  for (const counter of document.querySelectorAll('.example-counter')) {
+    const output = counter.querySelector('output');
+    counter.querySelector('button')?.addEventListener('click', () => {
+      if (output) output.value = String(Number(output.value) + 1);
+    });
+  }
+</script>
+
+<style>
+  .example-counter {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+    font-family: var(--sans);
+  }
+
+  button {
+    padding: 0.5rem 1rem;
+    border: 2px solid var(--underline);
+    border-radius: 4px;
+    background: none;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+  }
+</style>
