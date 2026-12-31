@@ -2,11 +2,21 @@
     <meta charset="utf-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <title>{% if page.title %}{{ page.title }}{% else %}{{ site.title }}{% endif %}</title>
-    <meta name="viewport" content="width=device-width">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description" content="{{ site.description }}">
     <link rel="canonical" href="{{ page.url | replace:'index.html','' | prepend: site.baseurl | prepend: site.url }}">
 
-    <!-- Custom CSS -->
+    <!-- Set the theme before the page paints: the reader's saved choice, else their system setting -->
+    <script>
+      (function () {
+        var saved;
+        try { saved = localStorage.getItem('theme'); } catch (e) {}
+        var dark = saved ? saved === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+        document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+      })();
+    </script>
+    <link rel="preload" href="{{ "/fonts/bricolage-grotesque.woff2" | prepend: site.baseurl }}" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="{{ "/fonts/source-serif.woff2" | prepend: site.baseurl }}" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="{{ "/css/main.css" | prepend: site.baseurl }}">
 
 </head>
